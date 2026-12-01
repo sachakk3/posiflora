@@ -1,0 +1,44 @@
+{
+  "name": "posiflora (Go + Angular + Qt 6)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspaces/posiflora",
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "1.26"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [8080, 4200],
+  "portsAttributes": {
+    "8080": {
+      "label": "Go API"
+    },
+    "4200": {
+      "label": "Angular admin"
+    }
+  },
+  "postCreateCommand": {
+    "Go modules": "cd server && go mod download",
+    "Web dependencies": "cd web && npm ci"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "angular.ng-template",
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "cmake.sourceDirectory": "/workspaces/posiflora/pos",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+  "remoteUser": "vscode"
+}

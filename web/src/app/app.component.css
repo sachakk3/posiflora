@@ -1,0 +1,54 @@
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+header h1 { margin: 0 0 4px; font-size: 26px; }
+.sub { margin: 0 0 24px; color: #6b7280; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.file { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4b5563; }
+.file input { font-size: 14px; }
+
+button {
+  border: 0; border-radius: 8px; padding: 10px 16px;
+  font-size: 14px; cursor: pointer; font-weight: 600;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primary { background: #2563eb; color: #fff; }
+.ghost { background: #eef2ff; color: #3730a3; padding: 6px 12px; }
+
+.spinner {
+  display: inline-block; width: 14px; height: 14px; margin-right: 6px;
+  vertical-align: -2px; border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.msg { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.msg.ok { background: #ecfdf5; color: #065f46; }
+.msg.exists { background: #fffbeb; color: #92400e; }
+.msg.error { background: #fef2f2; color: #991b1b; }
+
+.list-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.list-head h2 { margin: 0; font-size: 18px; }
+.updated { color: #9ca3af; font-size: 12px; margin-left: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #f1f5f9; }
+th { color: #6b7280; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.muted { color: #9ca3af; }
+.empty { text-align: center; color: #9ca3af; padding: 24px; }
+
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: #eff6ff; color: #1d4ed8;
+}
+.badge.issued { background: #ecfdf5; color: #047857; }

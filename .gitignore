@@ -1,0 +1,15 @@
+# Go
+/server/data/
+/server/bin/
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Angular
+/web/node_modules/
+/web/dist/
+/web/.angular/
+
+# Qt / CMake
+/pos/build/
+*.user

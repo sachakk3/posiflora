@@ -1,0 +1,81 @@
+<main class="wrap">
+  <header>
+    <h1>Импорт заказа</h1>
+    <p class="sub">Маркетплейс → веб-админка. Статус синхронизируется с кассой.</p>
+  </header>
+
+  <section class="card import">
+    <div class="row">
+      <label class="file">
+        <span>Файл заказа (JSON)</span>
+        <input
+          type="file"
+          accept=".json,application/json"
+          (change)="onFileSelected($event)"
+          [disabled]="importing()"
+        />
+      </label>
+
+      <button class="primary" (click)="importOrder()" [disabled]="importing() || !selectedFile()">
+        @if (importing()) {
+          <span class="spinner" aria-hidden="true"></span> Загрузка…
+        } @else {
+          Загрузить заказ
+        }
+      </button>
+    </div>
+
+    @if (importMessage(); as m) {
+      <p
+        class="msg"
+        [class.ok]="m.kind === 'ok'"
+        [class.exists]="m.kind === 'exists'"
+        [class.error]="m.kind === 'error'"
+        role="status"
+      >
+        {{ m.text }}
+      </p>
+    }
+  </section>
+
+  <section class="card list">
+    <div class="list-head">
+      <h2>Заказы ({{ orders().length }})</h2>
+      <span class="updated">обновлено {{ updatedText() }}</span>
+      <button class="ghost" (click)="load()">Обновить</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Внешний ID</th>
+          <th>Клиент</th>
+          <th>Позиций</th>
+          <th>Сумма</th>
+          <th>Статус</th>
+          <th>Обновлён</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (o of orders(); track o.external_id) {
+          <tr>
+            <td class="mono">{{ o.external_id }}</td>
+            <td>{{ o.customer }}</td>
+            <td>{{ o.item_count }}</td>
+            <td>{{ o.total }} {{ o.currency }}</td>
+            <td>
+              <span class="badge" [class.issued]="o.status === 'issued'">
+                {{ statusLabel(o.status) }}
+              </span>
+            </td>
+            <td class="muted">{{ formatDate(o.updated_at) }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">Пока нет заказов. Загрузите файл выше.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</main>
